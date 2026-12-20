@@ -119,9 +119,32 @@ coturn needs `use-auth-secret`, `static-auth-secret=<same secret>`, `realm=...`.
 two peers behind symmetric NATs cannot connect (the viewer shows an explicit error).
 Set `STUN_URLS=` (empty) to disable external STUN for LAN-only use.
 
-## Known limits / roadmap (OS-level / packaging)
+## Desktop App (macOS `.dmg` & Windows `.exe`)
+This repo includes an Electron desktop wrapper ([desktop/main.js](desktop/main.js)) with:
+- System tray icon (ID, status, Copy ID, Start/Stop Host, Quit)
+- "This Desk" host control card inside the app window (ID, alias, session password, unattended password, server URL)
+- Native OS incoming-connection Accept / Decline popup dialog
+
+```bash
+npm install
+npm run desktop        # launch the desktop app directly
+npm run dist:mac       # build macOS .dmg installer (into dist/)
+npm run dist:win       # build Windows .exe installer (into dist/)
+```
+
+## Production Deploy on AWS Lightsail (Ubuntu 24.04)
+Open firewall ports in Lightsail: `80` TCP, `443` TCP, `3478` TCP/UDP, `49152-65535` UDP.
+```bash
+git clone https://github.com/kumaranujranchi/synergyshare.git
+cd synergyshare
+DOMAIN=desk.yourdomain.com PUBLIC_IP=<LIGHTSAIL_STATIC_IP> sudo bash deploy/setup-lightsail.sh
+```
+This installs and starts Node.js 20, `server/server.js` (systemd service), **Caddy** (automatic HTTPS + `wss://`), and **coturn** (TURN relay).
+
+Docker option: `docker compose -f deploy/docker-compose.yml up -d --build`.
+
+## Known limits / roadmap (OS-level)
 1. Linux host backend (PipeWire + VAAPI)
 2. Windows SYSTEM service (required for UAC prompts, lock screen, and real `Ctrl+Alt+Del`)
 3. Two-way audio streaming (macOS requires a virtual audio loopback driver)
-4. Native desktop/mobile viewer apps, installers, and code signing
-5. TLS termination (put Caddy/nginx in front so signaling is `wss://`)
+4. Code signing / notarization for macOS `.dmg` and Windows `.exe` builds

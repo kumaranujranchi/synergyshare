@@ -59,6 +59,8 @@ if (newUnattended !== null) {
 const SERVER = arg('--server', process.env.RD_SERVER || 'ws://localhost:8080/ws');
 const AUTO_ACCEPT = hasFlag('--auto-accept');
 const ALLOW_UNATTENDED = hasFlag('--unattended');
+const IPC_MODE = hasFlag('--ipc');
+const ipcEmit = (obj) => { if (IPC_MODE) process.stdout.write(`RD_IPC:${JSON.stringify(obj)}\n`); };
 const PASSWORD = arg('--password', null) || crypto.randomBytes(6).toString('base64url').slice(0, 8);
 const ALIAS = normalizeAlias(arg('--alias', null)) || cfg.alias;
 const FILE_ROOT = arg('--file-root', null) || cfg.fileRoot || os.homedir();
@@ -220,6 +222,7 @@ function onPeerMessage(raw) {
         const text = e.text.trim().slice(0, 2000);
         const ts = Date.now();
         console.log(`\n[Viewer chat] ${text}`);
+        ipcEmit({ e: 'chat', from: 'viewer', text, ts });
         sendCtl({ t: 'chat', from: 'viewer', text, ts });
       }
       return;
@@ -386,11 +389,13 @@ function startSession(ice) {
     if (state === 'connected') {
       const p = pc.getSelectedCandidatePair();
       console.log(`WebRTC connected (${p ? `${p.local.type} <-> ${p.remote.type}` : 'unknown path'}). Screen is being shared.`);
+      ipcEmit({ e: 'session-connected', path: p ? `${p.local.type} <-> ${p.remote.type}` : 'unknown' });
       console.log('Host commands: /chat <msg> | /perm <input|clipboard|files|chat|lockScreen> <on|off> | /end');
       backend.setBitrate(s.bitrate);
       backend.start();
     } else if (['failed', 'closed', 'disconnected'].includes(state)) {
       console.log(`WebRTC ${state}. Ending session.`);
+      ipcEmit({ e: 'session-ended', reason: state });
       wsSend({ t: 'end' });
       endSession();
     }
@@ -422,6 +427,40 @@ const rl = readline.createInterface({ input: process.stdin, output: process.stdo
 let pendingPrompt = null;
 
 rl.on('line', (line) => {
+  if (IPC_MODE && line.trim().startsWith('{')) {
+    let msg;
+    try { msg = JSON.parse(line); } catch { return; }
+    if (msg.cmd === 'accept' || msg.cmd === 'reject') {
+      if (pendingPrompt) {
+        const fn = pendingPrompt;
+        pendingPrompt = null;
+        fn(msg.cmd === 'accept' ? 'y' : 'n');
+      } else {
+        wsSend({ t: msg.cmd });
+      }
+      return;
+    }
+    if (msg.cmd === 'end' && session) {
+      wsSend({ t: 'end' });
+      endSession();
+      ipcEmit({ e: 'session-ended', reason: 'host-ended' });
+      return;
+    }
+    if (msg.cmd === 'chat' && session && typeof msg.text === 'string' && msg.text.trim()) {
+      const text = msg.text.trim().slice(0, 2000);
+      const ts = Date.now();
+      sendCtl({ t: 'chat', from: 'host', text, ts });
+      ipcEmit({ e: 'chat', from: 'host', text, ts });
+      return;
+    }
+    if (msg.cmd === 'perm' && msg.key in permissions && typeof msg.on === 'boolean') {
+      permissions[msg.key] = msg.on;
+      sendCtl({ t: 'permissions', permissions });
+      ipcEmit({ e: 'permissions', permissions });
+      return;
+    }
+    return;
+  }
   if (pendingPrompt) {
     const fn = pendingPrompt;
     pendingPrompt = null;
@@ -490,31 +529,50 @@ function connect() {
       console.log(` File Root     : ${fileManager.root}`);
       console.log(` Server        : ${SERVER}`);
       console.log('========================================\nWaiting for connections...');
+      ipcEmit({
+        e: 'registered',
+        id: m.id,
+        alias: m.alias || null,
+        password: PASSWORD,
+        unattended: Boolean(ALLOW_UNATTENDED && cfg.unattendedHash),
+        permissions,
+        fileRoot: fileManager.root,
+        server: SERVER,
+      });
     } else if (m.t === 'viewer-request') {
       pendingIce = m.ice || [];
       if (AUTO_ACCEPT || (ALLOW_UNATTENDED && m.unattended)) {
         console.log(`\nAuto-accepted connection from ${m.ip} (${m.unattended ? 'unattended password' : 'auto-accept'}).`);
+        ipcEmit({ e: 'viewer-request', ip: m.ip, unattended: Boolean(m.unattended), autoAccepted: true });
         wsSend({ t: 'accept' });
+      } else if (IPC_MODE) {
+        ipcEmit({ e: 'viewer-request', ip: m.ip, unattended: false, autoAccepted: false });
+        const ans = await ask('');
+        wsSend({ t: /^y/i.test(ans) ? 'accept' : 'reject' });
       } else {
         const ans = await ask(`\nIncoming connection from ${m.ip}. Allow remote control? (y/N) `);
         wsSend({ t: /^y/i.test(ans) ? 'accept' : 'reject' });
       }
     } else if (m.t === 'session-start') {
       console.log('Session approved. Negotiating WebRTC...');
+      ipcEmit({ e: 'session-start' });
       startSession(pendingIce);
     } else if (m.t === 'signal') {
       onSignal(m.d);
     } else if (m.t === 'viewer-gone') {
       console.log('Viewer disconnected.');
+      ipcEmit({ e: 'session-ended', reason: 'viewer-gone' });
       endSession();
     } else if (m.t === 'error') {
       console.error('Server error:', m.reason);
+      ipcEmit({ e: 'error', reason: m.reason });
       process.exit(1);
     }
   });
   ws.on('close', () => {
     endSession();
     console.log(`Disconnected. Retrying in ${retry / 1000}s...`);
+    ipcEmit({ e: 'disconnected', retryMs: retry });
     setTimeout(connect, retry);
     retry = Math.min(retry * 2, 15000);
   });

@@ -189,8 +189,9 @@
     }
     $('go').disabled = true;
     $('msg').textContent = 'Connecting…';
-    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    ws = new WebSocket(`${proto}://${location.host}/ws`);
+    let wsUrl = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`;
+    if (desktopBridge && desktopWsUrl) wsUrl = desktopWsUrl;
+    ws = new WebSocket(wsUrl);
     ws.onopen = () => wsSend({ t: 'connect', id: target, pw });
     ws.onmessage = onWsMessage;
     ws.onclose = () => {
@@ -805,4 +806,65 @@
   window.addEventListener('blur', () => {
     if (active) sendCtl({ t: 'action', name: 'release-all' });
   });
+
+  // ==================== Electron Desktop Integration ====================
+  const desktopBridge = window.remoteDeskDesktop || null;
+  let desktopWsUrl = null;
+  if (desktopBridge && desktopBridge.isDesktop) {
+    $('this-desk-card').classList.remove('hidden');
+    const formatId = (id) => (id ? id.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3') : '--- --- ---');
+    const renderDesktop = (data) => {
+      if (!data) return;
+      const { settings, host } = data;
+      if (settings && settings.serverUrl) {
+        desktopWsUrl = settings.serverUrl;
+        if (!$('hs-server').matches(':focus')) $('hs-server').value = settings.serverUrl;
+      }
+      if (settings && !$('hs-alias').matches(':focus')) $('hs-alias').value = settings.alias || '';
+      if (!host) return;
+      $('my-id').textContent = formatId(host.id);
+      $('my-alias').textContent = host.alias ? `Alias: ${host.alias}@ad` : '';
+      $('my-pw').textContent = host.password || '••••••••';
+      $('my-unattended').textContent = host.unattended ? 'Unattended access: ENABLED' : 'One-time session password';
+      const badge = $('host-status-badge');
+      badge.textContent = host.status.toUpperCase();
+      badge.className = `badge ${host.status === 'online' || host.status === 'busy' ? 'badge-ok' : ''}`;
+      $('host-toggle-btn').textContent = host.running ? 'Stop Host' : 'Start Host';
+      $('host-end-btn').classList.toggle('hidden', host.status !== 'busy');
+      $('host-error').textContent = host.lastError || '';
+      $('server-badge').textContent = desktopWsUrl ? new URL(desktopWsUrl).host : 'Desktop';
+    };
+
+    desktopBridge.getState().then(renderDesktop);
+    desktopBridge.onState(renderDesktop);
+
+    $('copy-my-id').onclick = () => {
+      const id = $('my-id').textContent.replace(/\s/g, '');
+      if (id && !id.includes('-')) { desktopBridge.copyText(id); toast('Desk ID copied', 'ok'); }
+    };
+    $('copy-my-pw').onclick = () => {
+      const pw = $('my-pw').textContent;
+      if (pw && !pw.includes('•')) { desktopBridge.copyText(pw); toast('Session password copied', 'ok'); }
+    };
+    $('host-toggle-btn').onclick = () => {
+      const running = $('host-toggle-btn').textContent === 'Stop Host';
+      running ? desktopBridge.stopHost() : desktopBridge.startHost();
+    };
+    $('host-end-btn').onclick = () => desktopBridge.endSession();
+    $('host-settings-toggle').onclick = () => $('host-settings-form').classList.toggle('hidden');
+    $('host-settings-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const serverUrl = $('hs-server').value.trim();
+      const alias = $('hs-alias').value.trim();
+      const unatt = $('hs-unattended').value;
+      if (unatt) {
+        const r = await desktopBridge.setUnattended(unatt);
+        if (!r.ok) return toast(r.error || 'Invalid unattended password', 'warn');
+        $('hs-unattended').value = '';
+      }
+      await desktopBridge.saveSettings({ serverUrl, alias });
+      $('host-settings-form').classList.add('hidden');
+      toast('Settings saved & host restarted', 'ok');
+    });
+  }
 })();

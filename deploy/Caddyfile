@@ -1,0 +1,5 @@
+# Replace desk.yourdomain.com with your actual domain pointing to the Lightsail static IP.
+# Caddy automatically provisions and renews free Let's Encrypt TLS certificates (HTTPS + wss://).
+desk.yourdomain.com {
+  reverse_proxy 127.0.0.1:8080
+}

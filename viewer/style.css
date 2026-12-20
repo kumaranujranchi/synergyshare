@@ -317,6 +317,23 @@ video.original-size { width: auto; height: auto; max-width: none; max-height: no
   background: rgba(148, 163, 184, 0.12); color: var(--muted); border-color: var(--border);
 }
 
+/* ==================== Toasts ==================== */
+/* Desktop "This Desk" Card */
+.desk-hero {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+}
+.hero-box { flex: 1; min-width: 210px; }
+.hero-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.hero-val-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.hero-id { font-size: 24px; font-weight: 700; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+.hero-pw { font-size: 18px; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.host-settings { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.hs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.hs-grid input { width: 100%; }
+
 /* Toasts */
 #toasts {
   position: fixed; bottom: 16px; right: 16px; z-index: 999;

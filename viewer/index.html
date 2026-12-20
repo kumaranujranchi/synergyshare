@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Remote Desk</title>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -22,6 +22,60 @@
   </header>
 
   <main class="home-grid">
+    <!-- Shown only inside the Electron Desktop App -->
+    <section id="this-desk-card" class="card card-wide hidden">
+      <div class="card-head">
+        <div>
+          <h2>This Desk (Share Your Screen)</h2>
+          <p class="sub">Share your ID and password with someone you trust to allow remote access.</p>
+        </div>
+        <span id="host-status-badge" class="badge">Stopped</span>
+      </div>
+      <div class="desk-hero">
+        <div class="hero-box">
+          <div class="hero-label">Your Desk ID</div>
+          <div class="hero-val-row">
+            <span id="my-id" class="hero-id">--- --- ---</span>
+            <button id="copy-my-id" class="btn-ghost btn-sm" type="button">Copy</button>
+          </div>
+          <div id="my-alias" class="muted small"></div>
+        </div>
+        <div class="hero-box">
+          <div class="hero-label">Session Password</div>
+          <div class="hero-val-row">
+            <span id="my-pw" class="hero-pw">••••••••</span>
+            <button id="copy-my-pw" class="btn-ghost btn-sm" type="button">Copy</button>
+          </div>
+          <div id="my-unattended" class="muted small"></div>
+        </div>
+        <div class="hero-actions">
+          <button id="host-toggle-btn" class="btn-primary btn-sm" type="button">Start Host</button>
+          <button id="host-end-btn" class="btn-danger btn-sm hidden" type="button">End Session</button>
+          <button id="host-settings-toggle" class="btn-ghost btn-sm" type="button">Settings</button>
+        </div>
+      </div>
+      <form id="host-settings-form" class="host-settings hidden">
+        <div class="hs-grid">
+          <div>
+            <label for="hs-server">Signaling Server (wss://...)</label>
+            <input id="hs-server" placeholder="wss://your-domain.com/ws">
+          </div>
+          <div>
+            <label for="hs-alias">Alias (optional)</label>
+            <input id="hs-alias" placeholder="office-mac">
+          </div>
+          <div>
+            <label for="hs-unattended">Set Unattended Password</label>
+            <input id="hs-unattended" type="password" placeholder="Min 6 chars (optional)">
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:10px; max-width:340px;">
+          <button class="btn-primary btn-sm" type="submit">Save & Restart Host</button>
+        </div>
+      </form>
+      <div id="host-error" class="msg"></div>
+    </section>
+
     <section class="card connect-card">
       <h2>Connect to Remote Desk</h2>
       <p class="sub">Enter a 9-digit partner ID or alias (e.g. <code>office-mac@ad</code>).</p>
@@ -194,6 +248,6 @@
 </div>
 
 <div id="toasts"></div>
-<script src="/app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

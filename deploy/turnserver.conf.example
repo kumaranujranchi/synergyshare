@@ -1,0 +1,24 @@
+# Example coturn configuration for AWS Lightsail (Ubuntu 24.04)
+# Copy to /etc/turnserver.conf and replace the placeholders.
+# Open ports in Lightsail Firewall: 3478 TCP/UDP and 49152-65535 UDP.
+
+listening-port=3478
+fingerprint
+lt-cred-mech
+use-auth-secret
+static-auth-secret=REPLACE_WITH_OPENSSL_RAND_HEX_32
+realm=desk.yourdomain.com
+
+# Replace with your Lightsail public static IP
+external-ip=REPLACE_WITH_PUBLIC_STATIC_IP
+
+min-port=49152
+max-port=65535
+
+# Security hardening
+no-multicast-peers
+no-loopback-peers
+denied-peer-ip=10.0.0.0-10.255.255.255
+denied-peer-ip=172.16.0.0-172.31.255.255
+denied-peer-ip=192.168.0.0-192.168.255.255
+simple-log

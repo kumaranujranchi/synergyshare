@@ -1,13 +1,17 @@
 {
   "name": "remote-desk",
-  "version": "0.1.0",
-  "description": "Minimal original AnyDesk-style remote desktop prototype (relay mode)",
+  "version": "1.0.0",
+  "description": "SynergyShare — AnyDesk-style peer-to-peer remote desktop (WebRTC + Electron desktop app)",
+  "main": "desktop/main.js",
   "private": true,
   "license": "MIT",
   "scripts": {
     "server": "node server/server.js",
     "host": "node host/host.js",
+    "desktop": "electron desktop/main.js",
     "build:helper": "swiftc -swift-version 5 -O host/helper.swift -o host/helper",
+    "dist:mac": "npm run build:helper && electron-builder --mac",
+    "dist:win": "electron-builder --win",
     "test": "node test/unit.js && node test/e2e.js && E2E_BACKEND=win node test/e2e.js",
     "test:unit": "node test/unit.js",
     "win:check": "node tools/win-check.js"
@@ -18,5 +22,36 @@
   },
   "optionalDependencies": {
     "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.synergyshare.remotedesk",
+    "productName": "Remote Desk",
+    "files": [
+      "desktop/**/*",
+      "host/**/*",
+      "viewer/**/*",
+      "server/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "host/helper",
+      "node_modules/node-datachannel/**/*",
+      "node_modules/koffi/**/*"
+    ],
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.utilities"
+    },
+    "win": {
+      "target": ["nsis"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }
