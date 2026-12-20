@@ -50,6 +50,31 @@
   }
 
   // ==================== Address Book & Recent ====================
+  const MONITOR_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+
+  // ---- Theme toggle (AnyDesk crisp light default + dark mode) ----
+  const THEME_KEY = 'rd_theme_v1';
+  const applyTheme = (t) => {
+    document.documentElement.setAttribute('data-theme', t);
+    const btn = $('theme-toggle');
+    if (btn) btn.textContent = t === 'dark' ? '☀️' : '🌙';
+  };
+  applyTheme(loadJson(THEME_KEY, 'light'));
+  $('theme-toggle').onclick = () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    saveJson(THEME_KEY, next);
+    applyTheme(next);
+  };
+
+  // ---- Home section tabs (Recent Sessions / Address Book) ----
+  document.querySelectorAll('.ad-subtab').forEach((tab) => {
+    tab.onclick = () => {
+      document.querySelectorAll('.ad-subtab').forEach((t) => t.classList.toggle('active', t === tab));
+      $('sec-recent').classList.toggle('hidden', tab.dataset.sec !== 'recent');
+      $('sec-address').classList.toggle('hidden', tab.dataset.sec !== 'address');
+    };
+  });
+
   function renderAddressBook() {
     const q = ($('ab-search').value || '').trim().toLowerCase();
     const list = loadJson(AB_KEY, [])
@@ -58,12 +83,15 @@
     const el = $('ab-list');
     el.innerHTML = '';
     if (!list.length) {
-      el.innerHTML = '<div class="empty-hint">No saved desks yet. Click "+ Add" or check "Save to Address Book" when connecting.</div>';
+      el.innerHTML = '<div class="empty-hint">No saved desks yet. Click "+ Add Desk" or check "Save to Address Book" when connecting.</div>';
       return;
     }
     for (const item of list) {
       const row = document.createElement('div');
       row.className = 'desk-item';
+      const preview = document.createElement('div');
+      preview.className = 'desk-tile-preview';
+      preview.innerHTML = MONITOR_SVG;
       const meta = document.createElement('div');
       meta.className = 'desk-meta';
       const name = document.createElement('div');
@@ -77,7 +105,7 @@
       const acts = document.createElement('div');
       acts.className = 'desk-actions';
       const favBtn = document.createElement('button');
-      favBtn.className = 'btn-ghost btn-sm';
+      favBtn.className = 'ad-btn-outline ad-btn-sm';
       favBtn.textContent = item.fav ? '★' : '☆';
       favBtn.onclick = () => {
         const all = loadJson(AB_KEY, []);
@@ -87,33 +115,38 @@
         renderAddressBook();
       };
       const connBtn = document.createElement('button');
-      connBtn.className = 'btn-primary btn-sm';
+      connBtn.className = 'ad-btn-red ad-btn-sm';
       connBtn.textContent = 'Connect';
-      connBtn.onclick = () => { $('id').value = item.id; $('pw').focus(); };
+      connBtn.onclick = () => { $('id').value = item.id; $('pw').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
       const delBtn = document.createElement('button');
-      delBtn.className = 'btn-ghost btn-sm';
+      delBtn.className = 'ad-btn-outline ad-btn-sm';
       delBtn.textContent = '✕';
       delBtn.onclick = () => {
         saveJson(AB_KEY, loadJson(AB_KEY, []).filter((x) => x.id !== item.id));
         renderAddressBook();
       };
-      acts.append(favBtn, connBtn, delBtn);
-      row.append(meta, acts);
+      acts.append(connBtn, favBtn, delBtn);
+      row.append(preview, meta, acts);
       el.appendChild(row);
     }
   }
 
   function renderRecent() {
-    const list = loadJson(REC_KEY, []);
+    const q = ($('ab-search').value || '').trim().toLowerCase();
+    const list = loadJson(REC_KEY, [])
+      .filter((e) => !q || `${e.label || ''} ${e.id}`.toLowerCase().includes(q));
     const el = $('recent-list');
     el.innerHTML = '';
     if (!list.length) {
-      el.innerHTML = '<div class="empty-hint">Your recent remote sessions will appear here.</div>';
+      el.innerHTML = '<div class="empty-hint">Your recent remote sessions will appear here as quick-connect tiles.</div>';
       return;
     }
     for (const item of list.slice(0, 8)) {
       const row = document.createElement('div');
       row.className = 'desk-item';
+      const preview = document.createElement('div');
+      preview.className = 'desk-tile-preview';
+      preview.innerHTML = MONITOR_SVG;
       const meta = document.createElement('div');
       meta.className = 'desk-meta';
       const name = document.createElement('div');
@@ -124,11 +157,14 @@
       sub.textContent = `${item.id} · ${new Date(item.at).toLocaleString()}`;
       meta.append(name, sub);
 
+      const acts = document.createElement('div');
+      acts.className = 'desk-actions';
       const btn = document.createElement('button');
-      btn.className = 'btn-ghost btn-sm';
-      btn.textContent = 'Use';
-      btn.onclick = () => { $('id').value = item.id; $('pw').focus(); };
-      row.append(meta, btn);
+      btn.className = 'ad-btn-red ad-btn-sm';
+      btn.textContent = 'Connect';
+      btn.onclick = () => { $('id').value = item.id; $('pw').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      acts.append(btn);
+      row.append(preview, meta, acts);
       el.appendChild(row);
     }
   }
@@ -150,10 +186,13 @@
   }
 
   $('save-book').addEventListener('change', (e) => {
-    $('save-name-wrap').classList.toggle('hidden', !e.target.checked);
+    $('save-name').classList.toggle('hidden', !e.target.checked);
   });
-  $('ab-add-toggle').onclick = () => $('ab-form').classList.toggle('hidden');
-  $('ab-search').addEventListener('input', renderAddressBook);
+  $('ab-add-toggle').onclick = () => {
+    document.querySelector('[data-sec="address"]').click();
+    $('ab-form').classList.toggle('hidden');
+  };
+  $('ab-search').addEventListener('input', () => { renderAddressBook(); renderRecent(); });
   $('ab-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const id = $('ab-id').value.trim();
@@ -811,7 +850,8 @@
   const desktopBridge = window.remoteDeskDesktop || null;
   let desktopWsUrl = null;
   if (desktopBridge && desktopBridge.isDesktop) {
-    $('this-desk-card').classList.remove('hidden');
+    $('desktop-live-box').classList.remove('hidden');
+    $('browser-guide-box').classList.add('hidden');
     const formatId = (id) => (id ? id.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3') : '--- --- ---');
     const renderDesktop = (data) => {
       if (!data) return;

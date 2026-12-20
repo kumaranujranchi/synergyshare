@@ -1,127 +1,179 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Remote Desk</title>
+<title>Remote Desk — SynergyShare</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ==================== HOME / CONNECT VIEW ==================== -->
+<!-- ==================== HOME / ANYDESK WORKSPACE ==================== -->
 <div id="home">
-  <header class="home-header">
-    <div class="brand">
-      <div class="brand-icon">RD</div>
-      <div>
-        <h1>Remote Desk</h1>
-        <p class="sub">Peer-to-peer encrypted remote desktop (WebRTC)</p>
+  <!-- AnyDesk-style Top Tab Strip -->
+  <header class="ad-titlebar">
+    <div class="ad-tabs">
+      <div class="ad-tab ad-tab-active">
+        <span class="ad-logo-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9.5 4.5L2 12l7.5 7.5 1.9-1.9L5.8 12l5.6-5.6-1.9-1.9z" fill="currentColor"/>
+            <path d="M14.5 4.5L12.6 6.4 18.2 12l-5.6 5.6 1.9 1.9L22 12l-7.5-7.5z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>New Session</span>
       </div>
     </div>
-    <div id="server-badge" class="badge badge-ok">Ready</div>
+    <div class="ad-top-right">
+      <span id="server-badge" class="ad-status-pill"><span class="ad-dot-ok"></span>Ready</span>
+      <button id="theme-toggle" class="ad-icon-btn" type="button" title="Toggle Light / Dark Theme">🌙</button>
+    </div>
   </header>
 
-  <main class="home-grid">
-    <!-- Shown only inside the Electron Desktop App -->
-    <section id="this-desk-card" class="card card-wide hidden">
-      <div class="card-head">
-        <div>
-          <h2>This Desk (Share Your Screen)</h2>
-          <p class="sub">Share your ID and password with someone you trust to allow remote access.</p>
-        </div>
-        <span id="host-status-badge" class="badge">Stopped</span>
+  <!-- AnyDesk Signature "Enter Remote Address" Bar -->
+  <section class="ad-connect-strip">
+    <form id="login" class="ad-connect-form">
+      <div class="ad-input-wrap ad-addr-wrap">
+        <span class="ad-input-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </span>
+        <input id="id" autocomplete="off" placeholder="Enter Remote Address (e.g. 123 456 789 or office-mac@ad)" required>
       </div>
-      <div class="desk-hero">
-        <div class="hero-box">
-          <div class="hero-label">Your Desk ID</div>
-          <div class="hero-val-row">
-            <span id="my-id" class="hero-id">--- --- ---</span>
-            <button id="copy-my-id" class="btn-ghost btn-sm" type="button">Copy</button>
-          </div>
-          <div id="my-alias" class="muted small"></div>
+      <div class="ad-input-wrap ad-pw-wrap">
+        <span class="ad-input-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </span>
+        <input id="pw" type="password" autocomplete="off" placeholder="Password" required>
+      </div>
+      <button id="go" type="submit" class="ad-connect-btn">
+        <span>Connect</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </form>
+    <div class="ad-connect-meta">
+      <label class="ad-check-inline">
+        <input id="save-book" type="checkbox">
+        <span>Save to Address Book</span>
+      </label>
+      <input id="save-name" class="ad-inline-name hidden" autocomplete="off" placeholder="Friendly name (e.g. Office Mac)">
+      <div id="msg" class="ad-msg"></div>
+    </div>
+  </section>
+
+  <main class="ad-main">
+    <!-- AnyDesk "Your Address" Hero Split -->
+    <div class="ad-hero-grid">
+      <!-- Desktop Host Card (live in Electron; shows clean host guide in Browser) -->
+      <section id="this-desk-card" class="ad-card ad-your-desk">
+        <div class="ad-card-eyebrow">
+          <span>THIS DESK</span>
+          <span id="host-status-badge" class="ad-badge">Browser Viewer</span>
         </div>
-        <div class="hero-box">
-          <div class="hero-label">Session Password</div>
-          <div class="hero-val-row">
-            <span id="my-pw" class="hero-pw">••••••••</span>
-            <button id="copy-my-pw" class="btn-ghost btn-sm" type="button">Copy</button>
+
+        <div id="desktop-live-box" class="hidden">
+          <div class="ad-address-label">Your Address</div>
+          <div class="ad-address-row">
+            <span id="my-id" class="ad-address-num">--- --- ---</span>
+            <button id="copy-my-id" class="ad-btn-outline ad-btn-sm" type="button">Copy</button>
           </div>
-          <div id="my-unattended" class="muted small"></div>
+          <div id="my-alias" class="ad-muted-sm"></div>
+
+          <div class="ad-pw-strip">
+            <div>
+              <span class="ad-muted-xs">SESSION PASSWORD</span>
+              <div class="ad-pw-val-row">
+                <code id="my-pw" class="ad-pw-code">••••••••</code>
+                <button id="copy-my-pw" class="ad-link-btn" type="button">Copy</button>
+              </div>
+              <div id="my-unattended" class="ad-muted-xs"></div>
+            </div>
+            <div class="ad-hero-btns">
+              <button id="host-toggle-btn" class="ad-btn-red ad-btn-sm" type="button">Start Host</button>
+              <button id="host-end-btn" class="ad-btn-danger ad-btn-sm hidden" type="button">End</button>
+              <button id="host-settings-toggle" class="ad-btn-outline ad-btn-sm" type="button">Settings</button>
+            </div>
+          </div>
+
+          <form id="host-settings-form" class="ad-settings-form hidden">
+            <div class="ad-hs-grid">
+              <div>
+                <label for="hs-server">Signaling Server</label>
+                <input id="hs-server" placeholder="wss://your-domain.com/ws">
+              </div>
+              <div>
+                <label for="hs-alias">Alias</label>
+                <input id="hs-alias" placeholder="office-mac">
+              </div>
+              <div>
+                <label for="hs-unattended">Unattended Password</label>
+                <input id="hs-unattended" type="password" placeholder="Min 6 chars">
+              </div>
+            </div>
+            <button class="ad-btn-red ad-btn-sm" style="margin-top:10px" type="submit">Save & Restart Host</button>
+          </form>
+          <div id="host-error" class="ad-msg"></div>
         </div>
-        <div class="hero-actions">
-          <button id="host-toggle-btn" class="btn-primary btn-sm" type="button">Start Host</button>
-          <button id="host-end-btn" class="btn-danger btn-sm hidden" type="button">End Session</button>
-          <button id="host-settings-toggle" class="btn-ghost btn-sm" type="button">Settings</button>
+
+        <div id="browser-guide-box">
+          <div class="ad-address-label">Your Address</div>
+          <div class="ad-address-num ad-addr-muted">Host Agent</div>
+          <p class="ad-guide-text">
+            Want to share <strong>this computer</strong>? Start the host agent on macOS or Windows:
+          </p>
+          <div class="ad-cmd-box">
+            <code>npm run host -- --alias my-mac</code>
+          </div>
+          <p class="ad-guide-sub">Or launch the full desktop app with <code>npm run desktop</code>.</p>
+        </div>
+      </section>
+
+      <!-- Security & Features Summary Card (matches AnyDesk right-hand card) -->
+      <section class="ad-card ad-info-card">
+        <div class="ad-card-eyebrow">
+          <span>SECURITY &amp; FEATURES</span>
+          <span class="ad-badge ad-badge-ok">DTLS / SRTP</span>
+        </div>
+        <h2 class="ad-card-title">Encrypted Peer-to-Peer Remote Access</h2>
+        <p class="ad-guide-text">Direct WebRTC H.264 streaming with optional TURN relay for strict NAT and mobile networks.</p>
+        <div class="ad-feat-grid">
+          <div class="ad-feat-chip">🖥 Multi-Monitor</div>
+          <div class="ad-feat-chip">📁 File Manager</div>
+          <div class="ad-feat-chip">📋 Clipboard Sync</div>
+          <div class="ad-feat-chip">💬 Live Chat</div>
+          <div class="ad-feat-chip">✏️ Whiteboard Draw</div>
+          <div class="ad-feat-chip">⏺ Session Record</div>
+          <div class="ad-feat-chip">🔐 Unattended Access</div>
+          <div class="ad-feat-chip">🏷 Alias (@ad)</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- AnyDesk Discovery / Sessions Tabs & Tile Grid -->
+    <section class="ad-card ad-sessions-card">
+      <div class="ad-sec-header">
+        <div class="ad-subtabs">
+          <button class="ad-subtab active" data-sec="recent" type="button">Recent Sessions</button>
+          <button class="ad-subtab" data-sec="address" type="button">Address Book</button>
+        </div>
+        <div class="ad-sec-actions">
+          <input id="ab-search" class="ad-search" placeholder="Filter desks…">
+          <button id="ab-add-toggle" class="ad-btn-red ad-btn-sm" type="button">+ Add Desk</button>
+          <button id="recent-clear" class="ad-btn-outline ad-btn-sm" type="button">Clear Recent</button>
         </div>
       </div>
-      <form id="host-settings-form" class="host-settings hidden">
-        <div class="hs-grid">
-          <div>
-            <label for="hs-server">Signaling Server (wss://...)</label>
-            <input id="hs-server" placeholder="wss://your-domain.com/ws">
-          </div>
-          <div>
-            <label for="hs-alias">Alias (optional)</label>
-            <input id="hs-alias" placeholder="office-mac">
-          </div>
-          <div>
-            <label for="hs-unattended">Set Unattended Password</label>
-            <input id="hs-unattended" type="password" placeholder="Min 6 chars (optional)">
-          </div>
-        </div>
-        <div class="btn-row" style="margin-top:10px; max-width:340px;">
-          <button class="btn-primary btn-sm" type="submit">Save & Restart Host</button>
-        </div>
-      </form>
-      <div id="host-error" class="msg"></div>
-    </section>
 
-    <section class="card connect-card">
-      <h2>Connect to Remote Desk</h2>
-      <p class="sub">Enter a 9-digit partner ID or alias (e.g. <code>office-mac@ad</code>).</p>
-      <form id="login">
-        <label for="id">Partner ID or Alias</label>
-        <input id="id" autocomplete="off" placeholder="123 456 789 or office-mac" required>
-
-        <label for="pw">Password (Session or Unattended)</label>
-        <input id="pw" type="password" autocomplete="off" placeholder="••••••••" required>
-
-        <label class="checkbox-row">
-          <input id="save-book" type="checkbox">
-          <span>Save to Address Book</span>
-        </label>
-
-        <div id="save-name-wrap" class="hidden">
-          <label for="save-name">Friendly Name</label>
-          <input id="save-name" autocomplete="off" placeholder="e.g. Office Mac Mini">
-        </div>
-
-        <button id="go" type="submit" class="btn-primary">Connect</button>
-        <div id="msg" class="msg"></div>
-      </form>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Address Book</h2>
-        <button id="ab-add-toggle" class="btn-ghost btn-sm" type="button">+ Add</button>
-      </div>
-      <form id="ab-form" class="ab-form hidden">
+      <form id="ab-form" class="ad-ab-form hidden">
         <input id="ab-name" placeholder="Name (e.g. Home PC)" required>
-        <input id="ab-id" placeholder="ID or Alias" required>
+        <input id="ab-id" placeholder="9-digit ID or alias@ad" required>
         <input id="ab-note" placeholder="Notes / tags (optional)">
-        <button class="btn-primary btn-sm" type="submit">Save Entry</button>
+        <button class="ad-btn-red ad-btn-sm" type="submit">Save Entry</button>
       </form>
-      <input id="ab-search" class="search" placeholder="Search saved desks…">
-      <div id="ab-list" class="list"></div>
-    </section>
 
-    <section class="card card-wide">
-      <div class="card-head">
-        <h2>Recent Sessions</h2>
-        <button id="recent-clear" class="btn-ghost btn-sm" type="button">Clear</button>
+      <div id="sec-recent">
+        <div id="recent-list" class="ad-tile-grid"></div>
       </div>
-      <div id="recent-list" class="list list-row"></div>
+      <div id="sec-address" class="hidden">
+        <div id="ab-list" class="ad-tile-grid"></div>
+      </div>
     </section>
   </main>
 </div>
@@ -130,6 +182,12 @@
 <div id="session" class="hidden">
   <header id="bar">
     <div class="bar-left">
+      <span class="ad-logo-mark ad-logo-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9.5 4.5L2 12l7.5 7.5 1.9-1.9L5.8 12l5.6-5.6-1.9-1.9z" fill="currentColor"/>
+          <path d="M14.5 4.5L12.6 6.4 18.2 12l-5.6 5.6 1.9 1.9L22 12l-7.5-7.5z" fill="currentColor"/>
+        </svg>
+      </span>
       <span id="conn-dot" class="dot"></span>
       <strong id="peer-label">Remote</strong>
       <span id="status" class="muted">Negotiating…</span>
@@ -158,7 +216,7 @@
       <button class="tb-btn" data-drawer="clipboard" title="Clipboard Sync">Clipboard</button>
       <button class="tb-btn" data-drawer="actions" title="Special Actions">Actions</button>
       <button class="tb-btn" data-drawer="info" title="System Info & Stats">Info</button>
-      <button id="end" class="btn-danger btn-sm">Disconnect</button>
+      <button id="end" class="ad-btn-danger btn-sm">Disconnect</button>
     </div>
   </header>
 
@@ -167,7 +225,7 @@
       <video id="screen" tabindex="0" autoplay muted playsinline></video>
       <canvas id="annot" class="hidden"></canvas>
       <div id="draw-palette" class="draw-palette hidden">
-        <button data-color="#ef4444" style="background:#ef4444"></button>
+        <button data-color="#ef443b" style="background:#ef443b"></button>
         <button data-color="#facc15" style="background:#facc15"></button>
         <button data-color="#22c55e" style="background:#22c55e"></button>
         <button data-color="#3b82f6" style="background:#3b82f6"></button>
@@ -179,16 +237,16 @@
     <aside id="drawer" class="hidden">
       <div class="drawer-head">
         <h3 id="drawer-title">Panel</h3>
-        <button id="drawer-close" class="btn-ghost btn-sm">✕</button>
+        <button id="drawer-close" class="ad-btn-outline ad-btn-sm">✕</button>
       </div>
 
       <!-- Files Panel -->
       <div id="panel-files" class="drawer-body hidden">
         <div class="fm-bar">
-          <button id="fm-up" class="btn-ghost btn-sm" title="Parent folder">↑ Up</button>
-          <button id="fm-refresh" class="btn-ghost btn-sm" title="Refresh">↻</button>
-          <button id="fm-mkdir" class="btn-ghost btn-sm" title="New folder">+ Folder</button>
-          <label class="btn-primary btn-sm fm-upload-lbl">
+          <button id="fm-up" class="ad-btn-outline ad-btn-sm" title="Parent folder">↑ Up</button>
+          <button id="fm-refresh" class="ad-btn-outline ad-btn-sm" title="Refresh">↻</button>
+          <button id="fm-mkdir" class="ad-btn-outline ad-btn-sm" title="New folder">+ Folder</button>
+          <label class="ad-btn-red ad-btn-sm fm-upload-lbl">
             Upload
             <input id="fm-upload" type="file" hidden>
           </label>
@@ -203,21 +261,21 @@
         <div id="chat-messages" class="chat-messages"></div>
         <form id="chat-form" class="chat-form">
           <input id="chat-input" placeholder="Type a message…" autocomplete="off">
-          <button class="btn-primary btn-sm" type="submit">Send</button>
+          <button class="ad-btn-red ad-btn-sm" type="submit">Send</button>
         </form>
       </div>
 
       <!-- Clipboard Panel -->
       <div id="panel-clipboard" class="drawer-body hidden">
         <p class="muted small">Sync plain text between your browser and the remote computer over the encrypted data channel.</p>
-        <textarea id="clip-text" rows="8" placeholder="Paste text here to send to remote, or click Get Remote Clipboard…"></textarea>
+        <textarea id="clip-text" rows="8" placeholder="Paste text here to send to remote, or click Get Remote…"></textarea>
         <div class="btn-row">
-          <button id="clip-send" class="btn-primary btn-sm" type="button">Send to Remote</button>
-          <button id="clip-get" class="btn-ghost btn-sm" type="button">Get Remote</button>
+          <button id="clip-send" class="ad-btn-red ad-btn-sm" type="button">Send to Remote</button>
+          <button id="clip-get" class="ad-btn-outline ad-btn-sm" type="button">Get Remote</button>
         </div>
         <div class="btn-row">
-          <button id="clip-copy-local" class="btn-ghost btn-sm" type="button">Copy to Local</button>
-          <button id="clip-paste-local" class="btn-ghost btn-sm" type="button">Paste from Local</button>
+          <button id="clip-copy-local" class="ad-btn-outline ad-btn-sm" type="button">Copy to Local</button>
+          <button id="clip-paste-local" class="ad-btn-outline ad-btn-sm" type="button">Paste from Local</button>
         </div>
       </div>
 
@@ -241,7 +299,7 @@
         <div id="sysinfo-grid" class="kv-grid">Loading…</div>
         <h4>Session Permissions</h4>
         <div id="perm-grid" class="perm-list"></div>
-        <button id="btn-refresh-info" class="btn-ghost btn-sm" type="button">Refresh Info</button>
+        <button id="btn-refresh-info" class="ad-btn-outline ad-btn-sm" type="button">Refresh Info</button>
       </div>
     </aside>
   </div>
