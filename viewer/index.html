@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote Desk</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ==================== HOME / CONNECT VIEW ==================== -->
+<div id="home">
+  <header class="home-header">
+    <div class="brand">
+      <div class="brand-icon">RD</div>
+      <div>
+        <h1>Remote Desk</h1>
+        <p class="sub">Peer-to-peer encrypted remote desktop (WebRTC)</p>
+      </div>
+    </div>
+    <div id="server-badge" class="badge badge-ok">Ready</div>
+  </header>
+
+  <main class="home-grid">
+    <section class="card connect-card">
+      <h2>Connect to Remote Desk</h2>
+      <p class="sub">Enter a 9-digit partner ID or alias (e.g. <code>office-mac@ad</code>).</p>
+      <form id="login">
+        <label for="id">Partner ID or Alias</label>
+        <input id="id" autocomplete="off" placeholder="123 456 789 or office-mac" required>
+
+        <label for="pw">Password (Session or Unattended)</label>
+        <input id="pw" type="password" autocomplete="off" placeholder="••••••••" required>
+
+        <label class="checkbox-row">
+          <input id="save-book" type="checkbox">
+          <span>Save to Address Book</span>
+        </label>
+
+        <div id="save-name-wrap" class="hidden">
+          <label for="save-name">Friendly Name</label>
+          <input id="save-name" autocomplete="off" placeholder="e.g. Office Mac Mini">
+        </div>
+
+        <button id="go" type="submit" class="btn-primary">Connect</button>
+        <div id="msg" class="msg"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Address Book</h2>
+        <button id="ab-add-toggle" class="btn-ghost btn-sm" type="button">+ Add</button>
+      </div>
+      <form id="ab-form" class="ab-form hidden">
+        <input id="ab-name" placeholder="Name (e.g. Home PC)" required>
+        <input id="ab-id" placeholder="ID or Alias" required>
+        <input id="ab-note" placeholder="Notes / tags (optional)">
+        <button class="btn-primary btn-sm" type="submit">Save Entry</button>
+      </form>
+      <input id="ab-search" class="search" placeholder="Search saved desks…">
+      <div id="ab-list" class="list"></div>
+    </section>
+
+    <section class="card card-wide">
+      <div class="card-head">
+        <h2>Recent Sessions</h2>
+        <button id="recent-clear" class="btn-ghost btn-sm" type="button">Clear</button>
+      </div>
+      <div id="recent-list" class="list list-row"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== ACTIVE SESSION VIEW ==================== -->
+<div id="session" class="hidden">
+  <header id="bar">
+    <div class="bar-left">
+      <span id="conn-dot" class="dot"></span>
+      <strong id="peer-label">Remote</strong>
+      <span id="status" class="muted">Negotiating…</span>
+      <span id="timer" class="pill">00:00</span>
+      <span id="rec-badge" class="pill pill-rec hidden">● REC</span>
+    </div>
+
+    <div class="bar-center">
+      <select id="display-select" title="Switch Monitor" class="tb-select hidden"></select>
+      <select id="quality-select" title="Video Quality" class="tb-select">
+        <option value="auto">Auto Quality</option>
+        <option value="high">Best (8 Mbps)</option>
+        <option value="balanced">Balanced (3.5 Mbps)</option>
+        <option value="low">Data Saver (1.2 Mbps)</option>
+      </select>
+      <button id="btn-fit" class="tb-btn" title="Toggle Fit / 1:1 Original Size">Fit</button>
+      <button id="btn-viewonly" class="tb-btn" title="Toggle View-Only (Block local input)">Control</button>
+      <button id="btn-draw" class="tb-btn" title="Whiteboard / Annotation Overlay">Draw</button>
+      <button id="btn-clear-draw" class="tb-btn hidden" title="Clear Drawings">Clear</button>
+      <button id="btn-full" class="tb-btn" title="Fullscreen">Full</button>
+    </div>
+
+    <div class="bar-right">
+      <button class="tb-btn" data-drawer="files" title="File Manager">Files</button>
+      <button class="tb-btn" data-drawer="chat" title="Chat">Chat <span id="chat-badge" class="notif hidden">0</span></button>
+      <button class="tb-btn" data-drawer="clipboard" title="Clipboard Sync">Clipboard</button>
+      <button class="tb-btn" data-drawer="actions" title="Special Actions">Actions</button>
+      <button class="tb-btn" data-drawer="info" title="System Info & Stats">Info</button>
+      <button id="end" class="btn-danger btn-sm">Disconnect</button>
+    </div>
+  </header>
+
+  <div id="workspace">
+    <div id="stage">
+      <video id="screen" tabindex="0" autoplay muted playsinline></video>
+      <canvas id="annot" class="hidden"></canvas>
+      <div id="draw-palette" class="draw-palette hidden">
+        <button data-color="#ef4444" style="background:#ef4444"></button>
+        <button data-color="#facc15" style="background:#facc15"></button>
+        <button data-color="#22c55e" style="background:#22c55e"></button>
+        <button data-color="#3b82f6" style="background:#3b82f6"></button>
+        <button id="draw-eraser" class="tb-btn btn-sm">Clear</button>
+      </div>
+    </div>
+
+    <!-- Side Drawer -->
+    <aside id="drawer" class="hidden">
+      <div class="drawer-head">
+        <h3 id="drawer-title">Panel</h3>
+        <button id="drawer-close" class="btn-ghost btn-sm">✕</button>
+      </div>
+
+      <!-- Files Panel -->
+      <div id="panel-files" class="drawer-body hidden">
+        <div class="fm-bar">
+          <button id="fm-up" class="btn-ghost btn-sm" title="Parent folder">↑ Up</button>
+          <button id="fm-refresh" class="btn-ghost btn-sm" title="Refresh">↻</button>
+          <button id="fm-mkdir" class="btn-ghost btn-sm" title="New folder">+ Folder</button>
+          <label class="btn-primary btn-sm fm-upload-lbl">
+            Upload
+            <input id="fm-upload" type="file" hidden>
+          </label>
+        </div>
+        <div id="fm-path" class="fm-path">/</div>
+        <div id="fm-progress" class="progress hidden"><div id="fm-progress-bar"></div><span id="fm-progress-text"></span></div>
+        <div id="fm-list" class="fm-list"></div>
+      </div>
+
+      <!-- Chat Panel -->
+      <div id="panel-chat" class="drawer-body hidden">
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" placeholder="Type a message…" autocomplete="off">
+          <button class="btn-primary btn-sm" type="submit">Send</button>
+        </form>
+      </div>
+
+      <!-- Clipboard Panel -->
+      <div id="panel-clipboard" class="drawer-body hidden">
+        <p class="muted small">Sync plain text between your browser and the remote computer over the encrypted data channel.</p>
+        <textarea id="clip-text" rows="8" placeholder="Paste text here to send to remote, or click Get Remote Clipboard…"></textarea>
+        <div class="btn-row">
+          <button id="clip-send" class="btn-primary btn-sm" type="button">Send to Remote</button>
+          <button id="clip-get" class="btn-ghost btn-sm" type="button">Get Remote</button>
+        </div>
+        <div class="btn-row">
+          <button id="clip-copy-local" class="btn-ghost btn-sm" type="button">Copy to Local</button>
+          <button id="clip-paste-local" class="btn-ghost btn-sm" type="button">Paste from Local</button>
+        </div>
+      </div>
+
+      <!-- Actions Panel -->
+      <div id="panel-actions" class="drawer-body hidden">
+        <div class="action-grid">
+          <button id="act-shot" class="action-btn">📸 Screenshot (PNG)</button>
+          <button id="act-record" class="action-btn">⏺ Start Recording</button>
+          <button id="act-keyframe" class="action-btn">↻ Refresh Screen</button>
+          <button id="act-release" class="action-btn">⌨ Release Stuck Keys</button>
+          <button id="act-lock" class="action-btn">🔒 Lock Remote Screen</button>
+          <button id="act-cad" class="action-btn">⊞ Send Ctrl+Alt+Del</button>
+        </div>
+      </div>
+
+      <!-- Info & Stats Panel -->
+      <div id="panel-info" class="drawer-body hidden">
+        <h4>Live Stream</h4>
+        <div id="stats-grid" class="kv-grid">Waiting for stream…</div>
+        <h4>Host System</h4>
+        <div id="sysinfo-grid" class="kv-grid">Loading…</div>
+        <h4>Session Permissions</h4>
+        <div id="perm-grid" class="perm-list"></div>
+        <button id="btn-refresh-info" class="btn-ghost btn-sm" type="button">Refresh Info</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script src="/app.js"></script>
+</body>
+</html>

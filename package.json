@@ -1,0 +1,22 @@
+{
+  "name": "remote-desk",
+  "version": "0.1.0",
+  "description": "Minimal original AnyDesk-style remote desktop prototype (relay mode)",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "server": "node server/server.js",
+    "host": "node host/host.js",
+    "build:helper": "swiftc -swift-version 5 -O host/helper.swift -o host/helper",
+    "test": "node test/unit.js && node test/e2e.js && E2E_BACKEND=win node test/e2e.js",
+    "test:unit": "node test/unit.js",
+    "win:check": "node tools/win-check.js"
+  },
+  "dependencies": {
+    "node-datachannel": "^0.33.7",
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "koffi": "^3.5.1"
+  }
+}

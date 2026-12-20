@@ -1,0 +1,8 @@
+node_modules/
+host/helper
+host/bin/
+.DS_Store
+*.log
+win-check-report.txt
+.env
+.env.*
