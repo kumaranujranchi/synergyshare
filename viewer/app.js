@@ -50,15 +50,19 @@
   }
 
   // ==================== Address Book & Recent ====================
-  const MONITOR_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+  const MONITOR_SVG = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+  const FOLDER_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>';
+  const FILE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>';
+  const STAR_FILLED_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  const STAR_OUTLINE_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  const TRASH_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+  const DL_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
+  const REC_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>';
+  const STOP_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
 
-  // ---- Theme toggle (AnyDesk crisp light default + dark mode) ----
+  // ---- Theme toggle (light default + dark mode, SVG icons handled in CSS) ----
   const THEME_KEY = 'rd_theme_v1';
-  const applyTheme = (t) => {
-    document.documentElement.setAttribute('data-theme', t);
-    const btn = $('theme-toggle');
-    if (btn) btn.textContent = t === 'dark' ? '☀️' : '🌙';
-  };
+  const applyTheme = (t) => document.documentElement.setAttribute('data-theme', t);
   applyTheme(loadJson(THEME_KEY, 'light'));
   $('theme-toggle').onclick = () => {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -66,12 +70,25 @@
     applyTheme(next);
   };
 
-  // ---- Home section tabs (Recent Sessions / Address Book) ----
-  document.querySelectorAll('.ad-subtab').forEach((tab) => {
-    tab.onclick = () => {
-      document.querySelectorAll('.ad-subtab').forEach((t) => t.classList.toggle('active', t === tab));
-      $('sec-recent').classList.toggle('hidden', tab.dataset.sec !== 'recent');
-      $('sec-address').classList.toggle('hidden', tab.dataset.sec !== 'address');
+  // ---- Sidebar navigation + section subtabs ----
+  function selectSection(sec) {
+    document.querySelectorAll('.subtab').forEach((t) => t.classList.toggle('active', t.dataset.sec === sec));
+    $('sec-recent').classList.toggle('hidden', sec !== 'recent');
+    $('sec-address').classList.toggle('hidden', sec !== 'address');
+  }
+  document.querySelectorAll('.subtab').forEach((tab) => {
+    tab.onclick = () => selectSection(tab.dataset.sec);
+  });
+  document.querySelectorAll('.nav-item').forEach((item) => {
+    item.onclick = () => {
+      document.querySelectorAll('.nav-item').forEach((n) => n.classList.toggle('active', n === item));
+      const target = item.dataset.nav;
+      if (target === 'recent' || target === 'address') {
+        selectSection(target);
+        document.querySelector('.card-sessions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     };
   });
 
@@ -96,7 +113,7 @@
       meta.className = 'desk-meta';
       const name = document.createElement('div');
       name.className = 'desk-name';
-      name.textContent = `${item.fav ? '★ ' : ''}${item.name}`;
+      name.textContent = item.name;
       const sub = document.createElement('div');
       sub.className = 'desk-sub';
       sub.textContent = `${item.id}${item.note ? ' · ' + item.note : ''}`;
@@ -105,8 +122,10 @@
       const acts = document.createElement('div');
       acts.className = 'desk-actions';
       const favBtn = document.createElement('button');
-      favBtn.className = 'ad-btn-outline ad-btn-sm';
-      favBtn.textContent = item.fav ? '★' : '☆';
+      favBtn.className = 'btn-soft btn-sm';
+      favBtn.innerHTML = item.fav ? STAR_FILLED_SVG : STAR_OUTLINE_SVG;
+      favBtn.style.color = item.fav ? '#eab308' : '';
+      favBtn.title = item.fav ? 'Remove favorite' : 'Favorite';
       favBtn.onclick = () => {
         const all = loadJson(AB_KEY, []);
         const found = all.find((x) => x.id === item.id);
@@ -115,12 +134,13 @@
         renderAddressBook();
       };
       const connBtn = document.createElement('button');
-      connBtn.className = 'ad-btn-red ad-btn-sm';
+      connBtn.className = 'btn-accent btn-sm';
       connBtn.textContent = 'Connect';
       connBtn.onclick = () => { $('id').value = item.id; $('pw').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
       const delBtn = document.createElement('button');
-      delBtn.className = 'ad-btn-outline ad-btn-sm';
-      delBtn.textContent = '✕';
+      delBtn.className = 'btn-soft btn-sm';
+      delBtn.innerHTML = TRASH_SVG;
+      delBtn.title = 'Remove';
       delBtn.onclick = () => {
         saveJson(AB_KEY, loadJson(AB_KEY, []).filter((x) => x.id !== item.id));
         renderAddressBook();
@@ -160,7 +180,7 @@
       const acts = document.createElement('div');
       acts.className = 'desk-actions';
       const btn = document.createElement('button');
-      btn.className = 'ad-btn-red ad-btn-sm';
+      btn.className = 'btn-accent btn-sm';
       btn.textContent = 'Connect';
       btn.onclick = () => { $('id').value = item.id; $('pw').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
       acts.append(btn);
@@ -407,7 +427,7 @@
     for (const [k, label] of Object.entries(labels)) {
       const chip = document.createElement('span');
       chip.className = `perm-chip ${hostPermissions[k] ? '' : 'off'}`;
-      chip.textContent = `${hostPermissions[k] ? '✓' : '✕'} ${label}`;
+      chip.textContent = `${label}: ${hostPermissions[k] ? 'On' : 'Off'}`;
       el.appendChild(chip);
     }
   }
@@ -538,7 +558,10 @@
       row.className = 'fm-row';
       const name = document.createElement('div');
       name.className = 'fm-name';
-      name.textContent = `${it.isDir ? '📁' : '📄'} ${it.name}`;
+      name.innerHTML = it.isDir ? FOLDER_SVG : FILE_SVG;
+      const label = document.createElement('span');
+      label.textContent = it.name;
+      name.appendChild(label);
       name.title = it.name;
       if (it.isDir) name.onclick = () => refreshFiles(it.rel);
       const size = document.createElement('span');
@@ -548,15 +571,15 @@
       acts.className = 'fm-acts';
       if (!it.isDir) {
         const dlBtn = document.createElement('button');
-        dlBtn.className = 'btn-ghost btn-sm';
-        dlBtn.textContent = '↓';
+        dlBtn.className = 'btn-soft btn-sm';
+        dlBtn.innerHTML = DL_SVG;
         dlBtn.title = 'Download';
         dlBtn.onclick = () => sendFiles({ t: 'file-dl', path: it.rel, id: `dl-${Date.now()}` });
         acts.appendChild(dlBtn);
       }
       const delBtn = document.createElement('button');
-      delBtn.className = 'btn-ghost btn-sm';
-      delBtn.textContent = '✕';
+      delBtn.className = 'btn-soft btn-sm';
+      delBtn.innerHTML = TRASH_SVG;
       delBtn.title = 'Delete';
       delBtn.onclick = () => {
         if (confirm(`Delete "${it.name}" on remote computer?`)) {
@@ -722,12 +745,12 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       $('rec-badge').classList.add('hidden');
-      $('act-record').textContent = '⏺ Start Recording';
+      $('act-record').innerHTML = `${REC_ICON_SVG}<span>Start Recording</span>`;
       toast('Session recording saved (.webm)', 'ok');
     };
     mediaRecorder.start(1000);
     $('rec-badge').classList.remove('hidden');
-    $('act-record').textContent = '⏹ Stop Recording';
+    $('act-record').innerHTML = `${STOP_ICON_SVG}<span>Stop Recording</span>`;
     toast('Recording started', 'ok');
   };
 
