@@ -40,4 +40,41 @@
     btnMonthly.addEventListener('click', () => setPlanHighlight('monthly'));
     btnYearly.addEventListener('click', () => setPlanHighlight('yearly'));
   }
+
+  // OS auto-detection on Download page
+  const macCard = document.getElementById('dl-mac-card');
+  const winCard = document.getElementById('dl-win-card');
+  if (macCard && winCard) {
+    const ua = navigator.userAgent || '';
+    const isWin = /Windows/i.test(ua);
+    const isMac = /Macintosh|Mac OS X/i.test(ua);
+    if (isWin) {
+      winCard.classList.add('dl-detected');
+      document.getElementById('badge-win')?.classList.remove('hidden');
+    } else if (isMac) {
+      macCard.classList.add('dl-detected');
+      document.getElementById('badge-mac')?.classList.remove('hidden');
+    }
+  }
+
+  // Graceful check for download buttons so users never hit a blank 404
+  const notice = document.getElementById('dl-notice');
+  document.querySelectorAll('.dl-trigger').forEach((link) => {
+    link.addEventListener('click', async (e) => {
+      const url = link.getAttribute('href');
+      if (!url || !url.startsWith('/downloads/')) return;
+      e.preventDefault();
+      try {
+        const res = await fetch(url, { method: 'HEAD' });
+        if (res.ok) {
+          window.location.href = url;
+          return;
+        }
+      } catch {}
+      if (notice) {
+        notice.textContent = `The ${link.dataset.os || 'desktop'} installer package is being finalized for release. Meanwhile, you can use the Web Viewer right now.`;
+        notice.classList.remove('hidden');
+      }
+    });
+  });
 })();

@@ -24,6 +24,7 @@ const { normalizeAlias, verifyPassword } = require('../host/features/config');
 const PORT = Number(process.env.PORT || 8080);
 const VIEWER_DIR = path.join(__dirname, '..', 'viewer');
 const LANDING_DIR = path.join(__dirname, '..', 'landing');
+const DOWNLOADS_DIR = path.join(__dirname, '..', 'downloads');
 const MAX_FAILS = 5;            // wrong passwords before lockout
 const LOCK_MS = 60_000;         // lockout duration
 const STARTED_AT = Date.now();
@@ -39,6 +40,9 @@ const STATIC_FILES = {
   '/pricing': { dir: LANDING_DIR, file: 'pricing.html', type: 'text/html; charset=utf-8' },
   '/pricing/': { dir: LANDING_DIR, file: 'pricing.html', type: 'text/html; charset=utf-8' },
   '/landing/pricing.html': { dir: LANDING_DIR, file: 'pricing.html', type: 'text/html; charset=utf-8' },
+  '/download': { dir: LANDING_DIR, file: 'download.html', type: 'text/html; charset=utf-8' },
+  '/download/': { dir: LANDING_DIR, file: 'download.html', type: 'text/html; charset=utf-8' },
+  '/landing/download.html': { dir: LANDING_DIR, file: 'download.html', type: 'text/html; charset=utf-8' },
   '/landing/style.css': { dir: LANDING_DIR, file: 'style.css', type: 'text/css; charset=utf-8' },
   '/landing/script.js': { dir: LANDING_DIR, file: 'script.js', type: 'application/javascript; charset=utf-8' },
 };
@@ -100,6 +104,24 @@ const server = http.createServer((req, res) => {
       hosts: hosts.size,
       uptimeSec: Math.round((Date.now() - STARTED_AT) / 1000),
     }));
+  }
+  if (urlPath.startsWith('/downloads/')) {
+    const fileName = path.basename(urlPath);
+    const fullPath = path.join(DOWNLOADS_DIR, fileName);
+    if (!fullPath.startsWith(DOWNLOADS_DIR + path.sep) || !fs.existsSync(fullPath)) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ ok: false, error: 'Installer not yet uploaded' }));
+    }
+    const stat = fs.statSync(fullPath);
+    res.writeHead(200, {
+      'Content-Type': 'application/octet-stream',
+      'Content-Length': stat.size,
+      'Content-Disposition': `attachment; filename="${fileName}"`,
+      'X-Content-Type-Options': 'nosniff',
+    });
+    if (req.method === 'HEAD') return res.end();
+    fs.createReadStream(fullPath).pipe(res);
+    return;
   }
   const entry = STATIC_FILES[urlPath];
   if (entry) {
