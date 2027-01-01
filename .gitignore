@@ -1,5 +1,6 @@
 node_modules/
 dist/
+downloads/
 host/helper
 host/bin/
 .DS_Store

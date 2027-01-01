@@ -6,7 +6,11 @@ const path = require('path');
 
 module.exports = function createBackend({ onFrame, onError, onEvent }) {
   const src = path.join(__dirname, '..', 'helper.swift');
-  const bin = path.join(__dirname, '..', 'helper');
+  let bin = path.join(__dirname, '..', 'helper');
+  if (bin.includes('app.asar' + path.sep)) {
+    const unpacked = bin.replace('app.asar' + path.sep, 'app.asar.unpacked' + path.sep);
+    if (fs.existsSync(unpacked)) bin = unpacked;
+  }
   if (!fs.existsSync(bin)) {
     console.log('Building native helper...');
     const r = spawnSync('swiftc', ['-swift-version', '5', '-O', src, '-o', bin], { stdio: 'inherit' });

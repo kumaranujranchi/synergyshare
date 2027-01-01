@@ -14,6 +14,7 @@ const path = require('path');
 const APP_ROOT = path.join(__dirname, '..');
 const HOST_SCRIPT = path.join(APP_ROOT, 'host', 'host.js');
 const VIEWER_INDEX = path.join(APP_ROOT, 'viewer', 'index.html');
+const HOST_CWD = APP_ROOT.includes('app.asar' + path.sep) ? process.resourcesPath : APP_ROOT;
 
 // Minimal 16x16 red rounded square tray icon (no external asset files required)
 const TRAY_ICON_DATA_URL =
@@ -100,7 +101,7 @@ function startHost() {
   pushState();
 
   hostProc = spawn(process.execPath, args, {
-    cwd: APP_ROOT,
+    cwd: HOST_CWD,
     stdio: ['pipe', 'pipe', 'pipe'],
     env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
   });
@@ -293,7 +294,7 @@ ipcMain.handle('desktop:setUnattended', (_, secret) => {
     return { ok: false, error: 'Password must be at least 6 characters.' };
   }
   const r = spawnSync(process.execPath, [HOST_SCRIPT, '--set-unattended', secret], {
-    cwd: APP_ROOT,
+    cwd: HOST_CWD,
     env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
     encoding: 'utf8',
   });
