@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing — SynergyShare</title>
+<meta name="description" content="Simple, transparent pricing for SynergyShare remote desktop. ₹1,000/month or ₹9,000/year (save 25%).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/landing/style.css">
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/landing">
+      <span class="brand-mark">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5L3 12l6 7"/>
+          <path d="M15 5l6 7-6 7"/>
+        </svg>
+      </span>
+      <span class="brand-name">SynergyShare</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/landing#features">Features</a>
+      <a href="/landing#use-cases">Use Cases</a>
+      <a href="/landing#security">Security</a>
+      <a href="/pricing" class="nav-active">Pricing</a>
+      <a href="/landing#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="btn btn-soft btn-sm" href="/">Sign In</a>
+      <a class="btn btn-accent btn-sm" href="#plans">Get Started</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== PRICING HERO ==================== -->
+  <section class="pricing-hero">
+    <div class="container">
+      <div class="sec-heading sec-heading-center">
+        <span class="eyebrow">PRICING</span>
+        <h1>One powerful platform. <em class="serif-accent">Two</em> simple plans.</h1>
+        <p>Start with flexible monthly billing or save ₹3,000 every year with the annual plan. No hidden fees, no surprise limits.</p>
+
+        <div class="billing-toggle" role="group" aria-label="Billing cycle">
+          <button id="bill-monthly" class="bill-btn" type="button">Monthly</button>
+          <button id="bill-yearly" class="bill-btn active" type="button">
+            <span>Yearly</span>
+            <span class="save-chip">Save 25%</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="plans" class="pricing-grid">
+        <!-- Monthly Plan Card -->
+        <article class="price-card" id="card-monthly">
+          <div class="price-head">
+            <h3>Monthly Plan</h3>
+            <p>Full access with month-to-month flexibility.</p>
+          </div>
+          <div class="price-amount">
+            <span class="currency">₹</span>
+            <span class="amount">1,000</span>
+            <span class="period">/ month</span>
+          </div>
+          <p class="price-note">₹1,000 billed every month · Cancel anytime</p>
+          <ul class="price-features">
+            <li><span class="pcheck"></span>Unlimited remote desktop sessions</li>
+            <li><span class="pcheck"></span>HD adaptive H.264 video streaming</li>
+            <li><span class="pcheck"></span>Multi-monitor detection &amp; switching</li>
+            <li><span class="pcheck"></span>Encrypted file manager &amp; transfer</li>
+            <li><span class="pcheck"></span>Two-way clipboard sync</li>
+            <li><span class="pcheck"></span>Live session chat &amp; whiteboard draw</li>
+            <li><span class="pcheck"></span>Unattended access &amp; custom aliases</li>
+            <li><span class="pcheck"></span>Address Book &amp; recent sessions</li>
+            <li><span class="pcheck"></span>Standard email support</li>
+          </ul>
+          <a class="btn btn-soft btn-full" href="/?plan=monthly">Get Monthly — ₹1,000</a>
+        </article>
+
+        <!-- Yearly Plan Card -->
+        <article class="price-card price-featured" id="card-yearly">
+          <div class="pop-badge">Best Value · Save ₹3,000/yr</div>
+          <div class="price-head">
+            <h3>Yearly Plan</h3>
+            <p>Designed for growing businesses, agencies, and IT teams.</p>
+          </div>
+          <div class="price-amount">
+            <span class="currency">₹</span>
+            <span class="amount">9,000</span>
+            <span class="period">/ year</span>
+          </div>
+          <p class="price-note">Effective cost <strong>₹750/month</strong> · 3 months free</p>
+          <ul class="price-features">
+            <li><span class="pcheck"></span>Everything included in Monthly Plan</li>
+            <li><span class="pcheck"></span>Priority high-speed TURN relay routing</li>
+            <li><span class="pcheck"></span>Session recording (.webm) &amp; screenshots</li>
+            <li><span class="pcheck"></span>Granular live session permissions</li>
+            <li><span class="pcheck"></span>GST-compliant business invoicing</li>
+            <li><span class="pcheck"></span>Dedicated onboarding assistance</li>
+            <li><span class="pcheck"></span>Priority email &amp; chat support</li>
+            <li><span class="pcheck"></span>Early access to new platform updates</li>
+            <li><span class="pcheck"></span>7-day satisfaction guarantee</li>
+          </ul>
+          <a class="btn btn-accent btn-full" href="/?plan=yearly">Get Yearly — ₹9,000</a>
+        </article>
+      </div>
+
+      <p class="tax-note">Prices shown in INR. Applicable GST will be added on tax invoices as required.</p>
+    </div>
+  </section>
+
+  <!-- ==================== COMPARISON TABLE ==================== -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="sec-heading sec-heading-center">
+        <span class="eyebrow">COMPARE PLANS</span>
+        <h2>Side-by-side plan breakdown</h2>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Monthly (₹1,000)</th>
+              <th class="col-featured">Yearly (₹9,000)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Billing Cycle</td><td>Every month</td><td class="col-featured">Every 12 months (Save ₹3,000)</td></tr>
+            <tr><td>Effective Monthly Price</td><td>₹1,000 / mo</td><td class="col-featured"><strong>₹750 / mo</strong></td></tr>
+            <tr><td>Remote Sessions</td><td>Unlimited</td><td class="col-featured">Unlimited</td></tr>
+            <tr><td>Browser Viewer + Desktop App</td><td>Included</td><td class="col-featured">Included</td></tr>
+            <tr><td>Multi-Monitor Switching</td><td>Included</td><td class="col-featured">Included</td></tr>
+            <tr><td>File Manager &amp; Clipboard Sync</td><td>Included</td><td class="col-featured">Included</td></tr>
+            <tr><td>Unattended Access &amp; Aliases (@ad)</td><td>Included</td><td class="col-featured">Included</td></tr>
+            <tr><td>Session Recording &amp; Screenshots</td><td>Included</td><td class="col-featured">Included</td></tr>
+            <tr><td>Priority Relay Routing</td><td>Standard</td><td class="col-featured">Priority</td></tr>
+            <tr><td>Support</td><td>Email support</td><td class="col-featured">Priority email &amp; chat</td></tr>
+            <tr><td>GST Business Invoice</td><td>Available</td><td class="col-featured">Included automatically</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BILLING FAQ ==================== -->
+  <section class="section">
+    <div class="container faq-wrap">
+      <div class="sec-heading">
+        <span class="eyebrow">BILLING FAQ</span>
+        <h2>Questions about plans &amp; payments</h2>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>How much do I save with the Yearly plan?</summary>
+        <p>Paying ₹1,000 per month costs ₹12,000 per year. The Yearly plan is ₹9,000 per year — saving you ₹3,000 (25% off, equivalent to 3 months free).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I cancel my subscription anytime?</summary>
+        <p>Yes. Monthly subscriptions can be cancelled anytime before the next renewal date. Yearly subscriptions remain active until the end of your 12-month term.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which payment methods are supported?</summary>
+        <p>We support UPI, debit/credit cards, and net banking through standard Indian payment gateways.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Need a custom license for a larger organization?</summary>
+        <p>For multi-branch teams or custom deployment agreements, reach out to our sales team to set up a tailored annual contract.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-sm">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5L3 12l6 7"/><path d="M15 5l6 7-6 7"/></svg>
+      </span>
+      <span>SynergyShare · Commercial Remote Desktop Platform</span>
+    </div>
+    <div class="footer-links">
+      <a href="/landing">Home</a>
+      <a href="/">Web Viewer</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/landing#security">Security</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/landing/script.js"></script>
+</body>
+</html>

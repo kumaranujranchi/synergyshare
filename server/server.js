@@ -36,6 +36,9 @@ const STATIC_FILES = {
   '/landing': { dir: LANDING_DIR, file: 'index.html', type: 'text/html; charset=utf-8' },
   '/landing/': { dir: LANDING_DIR, file: 'index.html', type: 'text/html; charset=utf-8' },
   '/landing/index.html': { dir: LANDING_DIR, file: 'index.html', type: 'text/html; charset=utf-8' },
+  '/pricing': { dir: LANDING_DIR, file: 'pricing.html', type: 'text/html; charset=utf-8' },
+  '/pricing/': { dir: LANDING_DIR, file: 'pricing.html', type: 'text/html; charset=utf-8' },
+  '/landing/pricing.html': { dir: LANDING_DIR, file: 'pricing.html', type: 'text/html; charset=utf-8' },
   '/landing/style.css': { dir: LANDING_DIR, file: 'style.css', type: 'text/css; charset=utf-8' },
   '/landing/script.js': { dir: LANDING_DIR, file: 'script.js', type: 'application/javascript; charset=utf-8' },
 };

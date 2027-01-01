@@ -19,31 +19,25 @@
     });
   }
 
-  // Quick Start tabs
-  const tabs = document.querySelectorAll('.code-tab');
-  const panes = document.querySelectorAll('.code-pane');
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const id = tab.dataset.tab;
-      tabs.forEach((t) => t.classList.toggle('active', t === tab));
-      panes.forEach((p) => p.classList.toggle('hidden', p.dataset.pane !== id));
-    });
-  });
+  // Pricing page Monthly / Yearly focus toggle
+  const btnMonthly = document.getElementById('bill-monthly');
+  const btnYearly = document.getElementById('bill-yearly');
+  const cardMonthly = document.getElementById('card-monthly');
+  const cardYearly = document.getElementById('card-yearly');
 
-  // Copy command buttons
-  document.querySelectorAll('.copy-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const target = document.getElementById(btn.dataset.copy);
-      if (!target) return;
-      try {
-        await navigator.clipboard.writeText(target.textContent);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied';
-        setTimeout(() => { btn.textContent = orig; }, 1400);
-      } catch {
-        btn.textContent = 'Select manually';
-        setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
-      }
-    });
-  });
+  function setPlanHighlight(plan) {
+    if (!btnMonthly || !btnYearly || !cardMonthly || !cardYearly) return;
+    const isYearly = plan !== 'monthly';
+    btnYearly.classList.toggle('active', isYearly);
+    btnMonthly.classList.toggle('active', !isYearly);
+    cardYearly.classList.toggle('price-highlighted', isYearly);
+    cardMonthly.classList.toggle('price-highlighted', !isYearly);
+  }
+
+  if (btnMonthly && btnYearly) {
+    const params = new URLSearchParams(location.search);
+    setPlanHighlight(params.get('plan') === 'monthly' ? 'monthly' : 'yearly');
+    btnMonthly.addEventListener('click', () => setPlanHighlight('monthly'));
+    btnYearly.addEventListener('click', () => setPlanHighlight('yearly'));
+  }
 })();

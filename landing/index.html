@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SynergyShare — Open-Source Remote Desktop</title>
-<meta name="description" content="Fast, peer-to-peer remote desktop powered by WebRTC, hardware H.264, file transfer, clipboard sync, and self-hosted signaling.">
+<title>SynergyShare — Secure Remote Desktop Software</title>
+<meta name="description" content="SynergyShare is a fast, encrypted remote desktop platform for teams, IT support, and professionals. Connect instantly from any browser or desktop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <!-- ==================== NAVBAR ==================== -->
 <header class="nav">
   <div class="container nav-inner">
-    <a class="brand" href="#top">
+    <a class="brand" href="/landing">
       <span class="brand-mark">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 5L3 12l6 7"/>
@@ -27,61 +27,61 @@
 
     <nav class="nav-links" aria-label="Primary">
       <a href="#features">Features</a>
+      <a href="#use-cases">Use Cases</a>
       <a href="#security">Security</a>
-      <a href="#quickstart">Quick Start</a>
+      <a href="/pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
 
     <div class="nav-actions">
       <button id="theme-toggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
         <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn btn-soft btn-sm" href="https://github.com/kumaranujranchi/synergyshare" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn-accent btn-sm" href="/">Launch Viewer</a>
+      <a class="btn btn-soft btn-sm" href="/">Sign In</a>
+      <a class="btn btn-accent btn-sm" href="/pricing">Get Started</a>
     </div>
   </div>
 </header>
 
-<!-- ==================== HERO ==================== -->
 <main id="top">
+  <!-- ==================== HERO ==================== -->
   <section class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="eyebrow-pill">
           <span class="beacon"></span>
-          <span>Open-source · WebRTC · Self-hosted</span>
+          <span>Fast · Encrypted · Built for Teams</span>
         </div>
-        <h1>Fast, private remote desktop without the <em class="serif-accent">subscriptions.</em></h1>
+        <h1>Remote desktop built for <em class="serif-accent">speed</em> and clarity.</h1>
         <p class="hero-lead">
-          Connect directly peer-to-peer with hardware-accelerated H.264 video, encrypted file transfer, clipboard sync, multi-monitor switching, and unattended access. Run the viewer in any browser or as a desktop app.
+          Access any workstation in seconds with smooth HD video, encrypted file transfer, clipboard sync, multi-monitor control, and unattended access. Built for IT support, agencies, and remote teams.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-accent btn-lg" href="/">
-            <span>Open Web Viewer</span>
+          <a class="btn btn-accent btn-lg" href="/pricing">
+            <span>View Plans &amp; Pricing</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-soft btn-lg" href="#quickstart">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-            <span>Self-Host Setup</span>
+          <a class="btn btn-soft btn-lg" href="/">
+            <span>Launch Web Viewer</span>
           </a>
         </div>
         <div class="hero-meta">
-          <span>MIT License</span>
+          <span>Starting at ₹750/month (billed yearly)</span>
           <span class="sep"></span>
-          <span>macOS &amp; Windows Host</span>
+          <span>macOS &amp; Windows</span>
           <span class="sep"></span>
-          <span>DTLS / SRTP Encrypted</span>
+          <span>End-to-End Encrypted</span>
         </div>
       </div>
 
       <!-- Product Window Mockup -->
-      <div class="mockup" aria-label="SynergyShare app preview">
+      <div class="mockup" aria-label="SynergyShare desktop preview">
         <div class="mock-chrome">
           <span class="mac-dots"><i></i><i></i><i></i></span>
-          <span class="mock-url">desk.yourdomain.com</span>
-          <span class="mock-live"><span class="beacon"></span>P2P Ready</span>
+          <span class="mock-url">app.synergyshare.in</span>
+          <span class="mock-live"><span class="beacon"></span>Connected</span>
         </div>
         <div class="mock-body">
           <div class="mock-side">
@@ -103,9 +103,9 @@
               <div class="mock-id">482 910 357</div>
               <div class="mock-alias">Alias: studio-mac@ad</div>
               <div class="mock-stats">
-                <div><span>CODEC</span><strong>H.264 HW</strong></div>
+                <div><span>QUALITY</span><strong>HD 60fps</strong></div>
                 <div><span>LATENCY</span><strong>14 ms</strong></div>
-                <div><span>ROUTE</span><strong>Direct P2P</strong></div>
+                <div><span>SECURITY</span><strong>Encrypted</strong></div>
               </div>
             </div>
             <div class="mock-tiles">
@@ -116,8 +116,8 @@
               </div>
               <div class="mock-tile">
                 <span class="mock-screen"></span>
-                <strong>Home PC</strong>
-                <small>home-pc@ad</small>
+                <strong>Accounts PC</strong>
+                <small>accounts@ad</small>
               </div>
             </div>
           </div>
@@ -132,18 +132,18 @@
       <div class="steps-grid">
         <div class="step-card">
           <span class="step-num">01</span>
-          <h3>Lightweight Signaling</h3>
-          <p>A tiny Node.js WebSocket server handles ID registration, alias lookup, rate-limited auth, and SDP/ICE exchange. Video never passes through it.</p>
+          <h3>Share Your Desk ID</h3>
+          <p>Every workstation receives a clean 9-digit address and optional friendly alias like <code>office-mac@ad</code> for instant recognition.</p>
         </div>
         <div class="step-card">
           <span class="step-num">02</span>
-          <h3>Direct P2P or TURN</h3>
-          <p>Peers negotiate WebRTC over STUN by default. On strict corporate or mobile NATs, coturn relays encrypted media seamlessly.</p>
+          <h3>Approve or Use Unattended</h3>
+          <p>Accept incoming sessions with a single click, or enable a permanent unattended password to access office machines anytime.</p>
         </div>
         <div class="step-card">
           <span class="step-num">03</span>
-          <h3>Hardware H.264 + Data</h3>
-          <p>VideoToolbox on macOS and NVENC/QSV/AMF/x264 on Windows stream Constrained Baseline H.264 alongside reliable and low-latency data channels.</p>
+          <h3>Work Without Lag</h3>
+          <p>Hardware-accelerated H.264 video adapts automatically to your network, delivering crisp text and responsive mouse and keyboard control.</p>
         </div>
       </div>
     </div>
@@ -154,51 +154,139 @@
     <div class="container">
       <div class="sec-heading">
         <span class="eyebrow">FEATURES</span>
-        <h2>Everything you expect from a <em class="serif-accent">modern</em> remote desk.</h2>
-        <p>Built from scratch with clean WebRTC plumbing, responsive browser controls, and an Electron desktop wrapper.</p>
+        <h2>Everything you expect from a <em class="serif-accent">professional</em> remote desk.</h2>
+        <p>Designed for smooth daily support, effortless file sharing, and total control over every remote session.</p>
       </div>
 
       <div class="feat-grid">
         <article class="feat-card">
           <span class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
           <h3>Multi-Monitor Switching</h3>
-          <p>Enumerate displays on macOS and Windows hosts and switch the captured screen live during an active session.</p>
+          <p>View connected displays on macOS and Windows and switch monitors live without disconnecting your session.</p>
         </article>
         <article class="feat-card">
           <span class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></span>
           <h3>File Manager &amp; Transfer</h3>
-          <p>Browse folders, create directories, delete items, and upload or download files over a dedicated data channel with progress tracking.</p>
+          <p>Browse folders, create directories, delete files, and upload or download documents with live transfer progress.</p>
         </article>
         <article class="feat-card">
           <span class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/></svg></span>
           <h3>Two-Way Clipboard Sync</h3>
-          <p>Move text securely between your viewer and the remote host over the encrypted DTLS channel with zero shell injection risk.</p>
+          <p>Copy and paste text smoothly between your local device and the remote computer over an encrypted channel.</p>
         </article>
         <article class="feat-card">
           <span class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
           <h3>Live Session Chat</h3>
-          <p>Coordinate in real time with timestamped peer-to-peer chat in the viewer drawer and interactive host console.</p>
+          <p>Message clients or teammates inside the session without switching to another app or sharing personal phone numbers.</p>
         </article>
         <article class="feat-card">
           <span class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg></span>
           <h3>Whiteboard Annotations</h3>
-          <p>Draw highlights and arrows directly over the live screen using a transparent overlay canvas with selectable colors.</p>
+          <p>Highlight buttons, menus, and issues directly over the remote screen during training or troubleshooting calls.</p>
         </article>
         <article class="feat-card">
           <span class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></span>
           <h3>Record &amp; Screenshot</h3>
-          <p>Save local PNG screenshots from the live video stream or record full sessions directly to `.webm` video files.</p>
+          <p>Capture instant PNG screenshots or record full remote sessions for client documentation and compliance logs.</p>
         </article>
         <article class="feat-card">
           <span class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
           <h3>Unattended Access</h3>
-          <p>Configure a permanent scrypt-hashed password for headless machines while keeping interactive consent enabled everywhere else.</p>
+          <p>Securely reach office PCs, billing desks, and studio machines after hours using protected permanent credentials.</p>
         </article>
         <article class="feat-card">
           <span class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1"/></svg></span>
           <h3>Aliases &amp; Address Book</h3>
-          <p>Register readable names like <code>office-mac@ad</code> and organize favorite machines in your local Address Book.</p>
+          <p>Save every client workstation with custom names, notes, favorites, and searchable tags for one-click reconnects.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== USE CASES ==================== -->
+  <section id="use-cases" class="section section-muted">
+    <div class="container">
+      <div class="sec-heading">
+        <span class="eyebrow">USE CASES</span>
+        <h2>Built for businesses that depend on instant access.</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">IT SUPPORT</span>
+          <h3>Helpdesk &amp; Managed Services</h3>
+          <p>Resolve client tickets faster with view-only toggle, clipboard sync, file drops, annotations, and instant session recording.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">REMOTE WORK</span>
+          <h3>Work From Anywhere</h3>
+          <p>Log into your office Mac or Windows workstation from home or while traveling with crisp resolution and full keyboard shortcuts.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">OFFICES &amp; SHOPS</span>
+          <h3>Multi-Branch Operations</h3>
+          <p>Manage billing PCs, design workstations, and back-office systems across locations with friendly aliases and unattended access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING PREVIEW ==================== -->
+  <section id="pricing-preview" class="section">
+    <div class="container">
+      <div class="sec-heading sec-heading-center">
+        <span class="eyebrow">SIMPLE PRICING</span>
+        <h2>Transparent plans for <em class="serif-accent">every</em> workflow.</h2>
+        <p>No hidden seat fees or complicated tiers. Choose monthly flexibility or save 25% with annual billing.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-head">
+            <h3>Monthly</h3>
+            <p>Ideal for short projects and flexible teams.</p>
+          </div>
+          <div class="price-amount">
+            <span class="currency">₹</span>
+            <span class="amount">1,000</span>
+            <span class="period">/ month</span>
+          </div>
+          <p class="price-note">Billed monthly · Cancel anytime</p>
+          <ul class="price-features">
+            <li><span class="pcheck"></span>Unlimited remote sessions</li>
+            <li><span class="pcheck"></span>HD adaptive video &amp; multi-monitor</li>
+            <li><span class="pcheck"></span>File manager &amp; clipboard sync</li>
+            <li><span class="pcheck"></span>Session chat &amp; whiteboard draw</li>
+            <li><span class="pcheck"></span>Unattended access &amp; custom aliases</li>
+            <li><span class="pcheck"></span>Email support</li>
+          </ul>
+          <a class="btn btn-soft btn-full" href="/pricing?plan=monthly">Start Monthly Plan</a>
+        </article>
+
+        <article class="price-card price-featured">
+          <div class="pop-badge">Best Value · Save ₹3,000</div>
+          <div class="price-head">
+            <h3>Yearly</h3>
+            <p>Best for businesses, IT teams, and daily remote access.</p>
+          </div>
+          <div class="price-amount">
+            <span class="currency">₹</span>
+            <span class="amount">9,000</span>
+            <span class="period">/ year</span>
+          </div>
+          <p class="price-note">Just <strong>₹750/month</strong> · Save 25% annually</p>
+          <ul class="price-features">
+            <li><span class="pcheck"></span>Everything in Monthly plan</li>
+            <li><span class="pcheck"></span>Priority high-speed relay routing</li>
+            <li><span class="pcheck"></span>Session recording &amp; PNG screenshots</li>
+            <li><span class="pcheck"></span>Granular session permissions</li>
+            <li><span class="pcheck"></span>GST-ready business invoicing</li>
+            <li><span class="pcheck"></span>Priority email &amp; chat support</li>
+          </ul>
+          <a class="btn btn-accent btn-full" href="/pricing?plan=yearly">Start Yearly Plan</a>
+        </article>
+      </div>
+      <div class="pricing-foot">
+        <a class="link-accent" href="/pricing">Compare full plan details &amp; billing FAQ</a>
       </div>
     </div>
   </section>
@@ -208,80 +296,36 @@
     <div class="container sec-split">
       <div>
         <span class="eyebrow">SECURITY FIRST</span>
-        <h2>You own the keys, the server, and every session.</h2>
-        <p class="sec-desc">SynergyShare never routes remote input through the signaling server. Every control event, file chunk, and video frame travels exclusively inside the authenticated WebRTC session.</p>
+        <h2>Enterprise-grade protection in every session.</h2>
+        <p class="sec-desc">Your screen, files, and keyboard input stay protected behind industry-standard transport encryption, host-side consent, and automatic brute-force protection.</p>
         <div class="sec-cta">
-          <a class="btn btn-soft btn-sm" href="https://github.com/kumaranujranchi/synergyshare" target="_blank" rel="noopener noreferrer">Inspect Source Code</a>
+          <a class="btn btn-accent btn-sm" href="/pricing">Get Started Today</a>
         </div>
       </div>
 
       <ul class="sec-list">
         <li>
           <span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <div><strong>End-to-end DTLS / SRTP encryption</strong><span>Standard WebRTC transport encryption for video and all three data channels.</span></div>
+          <div><strong>End-to-end encrypted sessions</strong><span>All video, input, chat, clipboard, and file transfers travel over encrypted peer-to-peer channels.</span></div>
         </li>
         <li>
           <span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <div><strong>Host consent &amp; live permissions</strong><span>Toggle input, clipboard, files, chat, and screen lock live or start in view-only mode.</span></div>
+          <div><strong>Host consent &amp; live permissions</strong><span>Allow or revoke control, file transfer, clipboard, chat, and screen lock anytime during a call.</span></div>
         </li>
         <li>
           <span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <div><strong>scrypt hashing &amp; brute-force lockout</strong><span>Constant-time verification with automatic per-IP and per-ID rate-limiting lockouts.</span></div>
+          <div><strong>Brute-force &amp; lockout protection</strong><span>Automatic rate-limiting and constant-time password verification block unauthorized access attempts.</span></div>
         </li>
         <li>
           <span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <div><strong>Sandboxed file root</strong><span>All remote file operations are strictly confined to <code>--file-root</code> to prevent path traversal.</span></div>
+          <div><strong>Protected file access</strong><span>File transfers stay restricted to approved folders with full visibility over every upload and download.</span></div>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ==================== QUICK START ==================== -->
-  <section id="quickstart" class="section">
-    <div class="container">
-      <div class="sec-heading">
-        <span class="eyebrow">QUICK START</span>
-        <h2>Deploy in minutes on your own hardware.</h2>
-        <p>Run locally on LAN, launch the Electron desktop app, or spin up a complete AWS Lightsail server with Caddy and coturn.</p>
-      </div>
-
-      <div class="code-card">
-        <div class="code-tabs" role="tablist">
-          <button class="code-tab active" type="button" data-tab="host">Run Locally</button>
-          <button class="code-tab" type="button" data-tab="desktop">Desktop App</button>
-          <button class="code-tab" type="button" data-tab="lightsail">AWS Lightsail</button>
-        </div>
-
-        <div class="code-pane" data-pane="host">
-          <button class="copy-btn" type="button" data-copy="cmd-host">Copy</button>
-          <pre id="cmd-host"><code>git clone https://github.com/kumaranujranchi/synergyshare.git
-cd synergyshare
-npm install
-npm run server                  # Terminal 1: http://localhost:8080
-npm run host -- --alias my-mac  # Terminal 2: prints 9-digit ID + password</code></pre>
-        </div>
-
-        <div class="code-pane hidden" data-pane="desktop">
-          <button class="copy-btn" type="button" data-copy="cmd-desktop">Copy</button>
-          <pre id="cmd-desktop"><code>npm install
-npm run desktop    # Launch Electron app with system tray &amp; host panel
-npm run dist:mac   # Build macOS .dmg installer (into dist/)
-npm run dist:win   # Build Windows .exe installer (into dist/)</code></pre>
-        </div>
-
-        <div class="code-pane hidden" data-pane="lightsail">
-          <button class="copy-btn" type="button" data-copy="cmd-lightsail">Copy</button>
-          <pre id="cmd-lightsail"><code># Open firewall ports: 80, 443, 3478 (TCP/UDP), 49152-65535 (UDP)
-git clone https://github.com/kumaranujranchi/synergyshare.git
-cd synergyshare
-DOMAIN=desk.yourdomain.com PUBLIC_IP=YOUR_STATIC_IP sudo bash deploy/setup-lightsail.sh</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== FAQ ==================== -->
-  <section id="faq" class="section section-muted">
+  <section id="faq" class="section">
     <div class="container faq-wrap">
       <div class="sec-heading">
         <span class="eyebrow">FAQ</span>
@@ -289,21 +333,35 @@ DOMAIN=desk.yourdomain.com PUBLIC_IP=YOUR_STATIC_IP sudo bash deploy/setup-light
       </div>
 
       <details class="faq-item" open>
-        <summary>Do I need to install anything on the viewer device?</summary>
-        <p>No. The viewer runs in any modern desktop browser with zero installs. If you want a standalone app with a system tray icon and incoming-connection popups, use the included Electron desktop build.</p>
+        <summary>What is the difference between Monthly and Yearly plans?</summary>
+        <p>Both plans include full remote access, multi-monitor support, file transfers, clipboard sync, and chat. The Yearly plan (₹9,000/year) works out to ₹750/month, saving you ₹3,000 every year, and includes priority relay routing and priority support.</p>
       </details>
       <details class="faq-item">
-        <summary>Why is a TURN server recommended for internet connections?</summary>
-        <p>Peers on the same Wi-Fi or standard home routers connect directly via WebRTC P2P. Strict office firewalls and mobile 4G/5G networks use symmetric NAT, where a TURN relay like <code>coturn</code> keeps connections working reliably.</p>
+        <summary>Do I need to install anything to view a remote computer?</summary>
+        <p>No. You can connect instantly using any modern web browser. For sharing your own screen or receiving incoming requests with a system tray icon, use our lightweight macOS or Windows desktop app.</p>
       </details>
       <details class="faq-item">
-        <summary>AWS Lightsail vs EC2 — which should I choose?</summary>
-        <p>AWS Lightsail is ideal for SynergyShare because its low monthly plan includes 1–2 TB of outbound data transfer, keeping TURN relay bandwidth predictable and affordable.</p>
+        <summary>Can I upgrade from Monthly to Yearly later?</summary>
+        <p>Yes. You can switch to the Yearly plan at any time and start saving 25% on your upcoming billing cycle.</p>
       </details>
       <details class="faq-item">
-        <summary>What are the current OS limitations?</summary>
-        <p>macOS capture and input are verified. Windows capture (<code>ffmpeg</code>) and input (<code>SendInput</code>) are unit/E2E tested and ready for first PC verification via <code>windows-test.bat</code>. UAC prompts, lock screens, and real Ctrl+Alt+Del on Windows require a SYSTEM service (roadmap).</p>
+        <summary>Do you provide GST invoices for businesses?</summary>
+        <p>Yes. GST-compliant invoices are provided for business subscriptions and annual plans.</p>
       </details>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CTA ==================== -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>Ready to switch to a faster remote desk?</h2>
+        <p>Start with SynergyShare today for ₹1,000/month or save 25% with the ₹9,000/year plan.</p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-white btn-lg" href="/pricing">Choose a Plan</a>
+        <a class="btn btn-outline-white btn-lg" href="/">Open Web Viewer</a>
+      </div>
     </div>
   </section>
 </main>
@@ -315,13 +373,14 @@ DOMAIN=desk.yourdomain.com PUBLIC_IP=YOUR_STATIC_IP sudo bash deploy/setup-light
       <span class="brand-mark brand-sm">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5L3 12l6 7"/><path d="M15 5l6 7-6 7"/></svg>
       </span>
-      <span>SynergyShare · Open-source under MIT License</span>
+      <span>SynergyShare · Commercial Remote Desktop Platform</span>
     </div>
     <div class="footer-links">
       <a href="/">Web Viewer</a>
+      <a href="/pricing">Pricing</a>
       <a href="#features">Features</a>
-      <a href="#quickstart">Deploy</a>
-      <a href="https://github.com/kumaranujranchi/synergyshare" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
     </div>
   </div>
 </footer>
