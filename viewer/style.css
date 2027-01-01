@@ -2,7 +2,9 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --bg: #f6f7f9;
@@ -138,7 +140,7 @@ code {
 }
 .brand-sm { width: 24px; height: 24px; border-radius: 7px; box-shadow: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+.brand-name { font-family: var(--font-display); font-size: 15.5px; font-weight: 800; letter-spacing: -0.025em; }
 .brand-ver { font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 2px; }
 
 .sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
@@ -384,8 +386,9 @@ code {
 }
 
 .hero-heading {
+  font-family: var(--font-display);
   margin: 2px 0 6px;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.025em;
 }
@@ -401,7 +404,7 @@ code {
 .code-strip code { border: 0; background: transparent; padding: 0; font-size: 13px; color: var(--text); }
 .hero-foot { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 
-.cap-title { margin: 0 0 6px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.cap-title { font-family: var(--font-display); margin: 0 0 6px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
 .cap-desc { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
 .feat-grid {
   display: grid;

@@ -23,15 +23,21 @@ const { normalizeAlias, verifyPassword } = require('../host/features/config');
 
 const PORT = Number(process.env.PORT || 8080);
 const VIEWER_DIR = path.join(__dirname, '..', 'viewer');
+const LANDING_DIR = path.join(__dirname, '..', 'landing');
 const MAX_FAILS = 5;            // wrong passwords before lockout
 const LOCK_MS = 60_000;         // lockout duration
 const STARTED_AT = Date.now();
 
 const STATIC_FILES = {
-  '/': { file: 'index.html', type: 'text/html; charset=utf-8' },
-  '/index.html': { file: 'index.html', type: 'text/html; charset=utf-8' },
-  '/style.css': { file: 'style.css', type: 'text/css; charset=utf-8' },
-  '/app.js': { file: 'app.js', type: 'application/javascript; charset=utf-8' },
+  '/': { dir: VIEWER_DIR, file: 'index.html', type: 'text/html; charset=utf-8' },
+  '/index.html': { dir: VIEWER_DIR, file: 'index.html', type: 'text/html; charset=utf-8' },
+  '/style.css': { dir: VIEWER_DIR, file: 'style.css', type: 'text/css; charset=utf-8' },
+  '/app.js': { dir: VIEWER_DIR, file: 'app.js', type: 'application/javascript; charset=utf-8' },
+  '/landing': { dir: LANDING_DIR, file: 'index.html', type: 'text/html; charset=utf-8' },
+  '/landing/': { dir: LANDING_DIR, file: 'index.html', type: 'text/html; charset=utf-8' },
+  '/landing/index.html': { dir: LANDING_DIR, file: 'index.html', type: 'text/html; charset=utf-8' },
+  '/landing/style.css': { dir: LANDING_DIR, file: 'style.css', type: 'text/css; charset=utf-8' },
+  '/landing/script.js': { dir: LANDING_DIR, file: 'script.js', type: 'application/javascript; charset=utf-8' },
 };
 
 /** @type {Map<string, Host>} */
@@ -94,7 +100,7 @@ const server = http.createServer((req, res) => {
   }
   const entry = STATIC_FILES[urlPath];
   if (entry) {
-    fs.readFile(path.join(VIEWER_DIR, entry.file), (err, buf) => {
+    fs.readFile(path.join(entry.dir, entry.file), (err, buf) => {
       if (err) { res.writeHead(500); return res.end('viewer asset missing'); }
       res.writeHead(200, {
         'Content-Type': entry.type,

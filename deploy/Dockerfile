@@ -7,6 +7,7 @@ RUN npm install --omit=dev --omit=optional
 
 COPY server/ ./server/
 COPY viewer/ ./viewer/
+COPY landing/ ./landing/
 COPY host/features/config.js ./host/features/config.js
 
 ENV PORT=8080
